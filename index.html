@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="SimplyTech provides remote IT support, infrastructure solutions and custom software for businesses in Malaysia.">
-<title>SimplyTech | IT Support for Businesses</title>
+<title>SimplyTech | IT Support for Small Businesses</title>
 <style>
 :root{
   --bg:#060a13; --bg2:#0b1220; --line:#1b2740; --text:#e8eefc; --mute:#8a99b8;
@@ -35,7 +35,7 @@ nav a:hover{color:var(--text)}
 nav .pill{color:var(--bg);background:var(--mint);padding:8px 18px;border-radius:99px;font-weight:700;transition:transform .25s,box-shadow .25s}
 nav .pill:hover{color:var(--bg);transform:translateY(-2px);box-shadow:0 8px 24px rgba(56,224,164,.35)}
 
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center;padding:110px 8% 100px;min-height:86vh}
+.hero{display:grid;grid-template-columns:1fr;gap:50px;align-items:center;padding:110px 8% 100px;min-height:86vh}
 .status{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;color:var(--mint);
   border:1px solid rgba(56,224,164,.3);background:rgba(56,224,164,.07);padding:6px 14px;border-radius:99px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:ping 2s infinite}
@@ -50,18 +50,6 @@ nav .pill:hover{color:var(--bg);transform:translateY(-2px);box-shadow:0 8px 24px
 .btn.main:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(77,141,255,.4)}
 .btn.ghost{border:1px solid var(--line);background:rgba(255,255,255,.03)}
 .btn.ghost:hover{border-color:var(--mint);transform:translateY(-3px)}
-
-.term{background:rgba(11,18,32,.85);border:1px solid var(--line);border-radius:14px;overflow:hidden;
-  box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(77,141,255,.12);backdrop-filter:blur(8px)}
-.bar{display:flex;gap:7px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--mute)}
-.bar i{width:11px;height:11px;border-radius:50%;background:#26324c}
-.bar span{margin-left:8px}
-.body{padding:20px 20px 24px;font-family:var(--mono);font-size:13.5px;line-height:1.9;min-height:270px}
-.body .ln{opacity:0;transform:translateY(6px);animation:in .5s forwards}
-@keyframes in{to{opacity:1;transform:none}}
-.c{color:var(--mute)}.ok{color:var(--mint)}.b{color:var(--blue)}
-.cur{display:inline-block;width:8px;height:15px;background:var(--mint);vertical-align:-2px;animation:blink 1s steps(2) infinite}
-@keyframes blink{50%{opacity:0}}
 
 section{padding:90px 8%}
 .heading{margin-bottom:48px;max-width:640px}
@@ -159,10 +147,6 @@ footer{text-align:center;padding:30px;font-size:13px;color:var(--mute);border-to
       </div>
     </div>
 
-    <div class="term" aria-hidden="true">
-      <div class="bar"><i></i><i></i><i></i><span>simplytech — remote session</span></div>
-      <div class="body" id="term"></div>
-    </div>
   </div>
 
   <section id="services">
@@ -292,12 +276,12 @@ footer{text-align:center;padding:30px;font-size:13px;color:var(--mute);border-to
   <section class="about" id="about">
     <div class="rv">
       <h2>IT Support Made Simple</h2>
-      <p>SimplyTech aims to make reliable IT support accessible to businesses. We provide technical assistance so you can focus on running your business while we help with your technology needs.</p>
+      <p>SimplyTech aims to make reliable IT support accessible to small businesses. We provide remote technical assistance, with on-site support when needed, so you can focus on running your business while we help with your technology needs.</p>
     </div>
     <ol class="steps rv">
       <li><b>Tell us the problem</b><span>Send us a message describing what’s not working.</span></li>
-      <li><b>We connect remotely</b><span>We troubleshoot from our side, with no waiting for a visit.</span></li>
-      <li><b>Back to business</b><span>Your team keeps working while we fix it.</span></li>
+      <li><b>We fix it, remotely or on-site</b><span>Most issues can be solved remotely. If something needs hands-on work, we’ll arrange a visit.</span></li>
+      <li><b>Back to business</b><span>Your team gets back to work with as little downtime as possible.</span></li>
     </ol>
   </section>
 
@@ -311,7 +295,7 @@ footer{text-align:center;padding:30px;font-size:13px;color:var(--mute);border-to
 </main>
 
 <footer>
-  © 2026 SimplyTech. All rights reserved.<br>IT Support for Businesses in Malaysia.
+  © 2026 SimplyTech. All rights reserved.<br>Remote IT Support for Small Businesses in Malaysia.
 </footer>
 
 <script>
@@ -391,23 +375,6 @@ footer{text-align:center;padding:30px;font-size:13px;color:var(--mute);border-to
   addEventListener('pointerdown',function(e){burst(e.clientX,e.clientY)});
   addEventListener('resize',function(){size();if(calm)draw()});
   size();draw();
-})();
-
-/* Terminal typing sequence */
-(function(){
-  var t=document.getElementById('term');
-  var lines=[
-    '<span class="c">$</span> connect --client "your-business"',
-    '<span class="ok">✓</span> secure remote session established',
-    '<span class="c">$</span> diagnose --issue "outlook not syncing"',
-    '<span class="b">→</span> mailbox profile corrupted, rebuilding…',
-    '<span class="ok">✓</span> email restored, all devices syncing',
-    '<span class="c">$</span> <span class="cur"></span>'
-  ];
-  lines.forEach(function(h,i){
-    var d=document.createElement('div');d.className='ln';d.innerHTML=h;
-    d.style.animationDelay=(0.6+i*0.9)+'s';t.appendChild(d);
-  });
 })();
 
 /* Service tabs */
